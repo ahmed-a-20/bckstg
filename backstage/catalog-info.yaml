@@ -1,0 +1,25 @@
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: survey-projects-location
+  description: Research Institute Survey Projects Location
+spec:
+  targets:
+    - ./surveys/*.yaml
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: survey-catalog
+  description: Research Institute Survey Projects Catalog
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+  tags:
+    - surveys
+    - research
+spec:
+  type: service
+  lifecycle: production
+  owner: research-institute
+  system: survey-system

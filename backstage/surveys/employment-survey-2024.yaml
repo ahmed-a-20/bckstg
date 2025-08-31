@@ -1,0 +1,32 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: employment-survey-2024
+  title: Labor Force Survey 2024
+  description: Quarterly employment and labor force participation survey
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: research-institute/employment-survey-2024
+  tags:
+    - employment
+    - economics
+    - quarterly
+spec:
+  type: service
+  lifecycle: production
+  owner: research-institute
+  system: survey-system
+  parameters:
+    uniqueId: EMP-2024-001
+    displayName: Labor Force Survey 2024
+    devices:
+      - id: TAB-001
+        type: tablet
+      - id: PHN-002
+        type: smartphone
+    lpi: LPI-ECON-24
+    dataCollectionMode: mixed-mode
+    githubRepo: https://github.com/research-institute/employment-survey-2024
+    year: "2024"
+    database: employment-survey-db
+    questionBank: EMPLOY-QB-2024

@@ -1,0 +1,45 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: health-survey-2024
+  title: National Health Survey 2024
+  description: Comprehensive national health survey for the year 2024
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: research-institute/health-survey-2024
+  tags:
+    - health
+    - national
+    - annual
+  links:
+    - url: https://github.com/research-institute/health-survey-2024
+      title: GitHub Repository
+      icon: github
+spec:
+  type: service
+  lifecycle: production
+  owner: research-institute
+  system: health-surveys
+  dependsOn:
+    - resource:survey-devices
+    - resource:lpi-registry
+    - resource:question-bank-system
+  providesApis:
+    - survey-data-api
+  consumesApis:
+    - device-management-api
+    - lpi-integration-api
+  parameters:
+    uniqueId: HLTH-2024-001
+    displayName: National Health Survey 2024
+    devices:
+      - id: TAB-001
+        type: tablet
+      - id: PHN-001
+        type: smartphone
+    lpi: LPI-HEALTH-24
+    dataCollectionMode: mixed-mode
+    githubRepo: https://github.com/research-institute/health-survey-2024
+    year: "2024"
+    database: health-survey-db
+    questionBank: HEALTH-QB-2024

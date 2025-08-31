@@ -1,0 +1,34 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: digital-literacy-2024
+  title: Digital Literacy Survey 2024
+  description: Assessment of digital skills and technology adoption
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: research-institute/digital-literacy-2024
+  tags:
+    - education
+    - technology
+    - annual
+spec:
+  type: service
+  lifecycle: production
+  owner: research-institute
+  system: survey-system
+  parameters:
+    uniqueId: DIG-2024-001
+    displayName: Digital Literacy Survey 2024
+    devices:
+      - id: PC-001
+        type: desktop
+      - id: LAP-001
+        type: laptop
+      - id: TAB-003
+        type: tablet
+    lpi: LPI-EDU-24
+    dataCollectionMode: online
+    githubRepo: https://github.com/research-institute/digital-literacy-2024
+    year: "2024"
+    database: digital-literacy-db
+    questionBank: DIG-QB-2024

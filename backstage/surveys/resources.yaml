@@ -1,0 +1,40 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: survey-devices
+  description: Survey Device Pool
+  tags:
+    - devices
+    - hardware
+spec:
+  type: device-pool
+  owner: research-institute
+  system: survey-system
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: lpi-registry
+  description: LPI Registry and Management System
+  tags:
+    - lpi
+    - registry
+spec:
+  type: registry
+  owner: research-institute
+  system: survey-system
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: question-bank-system
+  description: Centralized Question Bank Management System
+  tags:
+    - questions
+    - content
+spec:
+  type: content-management
+  owner: research-institute
+  system: survey-system

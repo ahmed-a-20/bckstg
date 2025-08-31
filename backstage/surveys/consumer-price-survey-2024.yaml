@@ -1,0 +1,32 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: consumer-price-survey-2024
+  title: Consumer Price Index Survey 2024
+  description: Monthly consumer price index and inflation monitoring survey
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: research-institute/consumer-price-survey-2024
+  tags:
+    - economics
+    - prices
+    - monthly
+spec:
+  type: service
+  lifecycle: production
+  owner: research-institute
+  system: survey-system
+  parameters:
+    uniqueId: CPI-2024-001
+    displayName: Consumer Price Index Survey 2024
+    devices:
+      - id: TAB-003
+        type: tablet
+      - id: PHN-001
+        type: smartphone
+    lpi: LPI-ECON-24
+    dataCollectionMode: mixed-mode
+    githubRepo: https://github.com/research-institute/consumer-price-survey-2024
+    year: "2024"
+    database: cpi-survey-db
+    questionBank: CPI-QB-2024

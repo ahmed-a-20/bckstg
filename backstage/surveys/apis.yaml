@@ -1,0 +1,49 @@
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: survey-data-api
+  description: Common API for Survey Data Collection and Integration
+  tags:
+    - survey
+    - data
+spec:
+  type: openapi
+  lifecycle: production
+  owner: research-institute
+  system: survey-system
+  definition:
+    $text: Survey data integration and sharing API
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: device-management-api
+  description: API for Managing Survey Devices and Their Assignments
+  tags:
+    - devices
+    - management
+spec:
+  type: openapi
+  lifecycle: production
+  owner: research-institute
+  system: survey-system
+  definition:
+    $text: Device management and tracking API
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: lpi-integration-api
+  description: API for LPI Integration and Cross-survey Analysis
+  tags:
+    - lpi
+    - integration
+spec:
+  type: openapi
+  lifecycle: production
+  owner: research-institute
+  system: survey-system
+  definition:
+    $text: LPI integration and analysis API

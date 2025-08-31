@@ -1,0 +1,72 @@
+apiVersion: backstage.io/v1alpha1
+kind: Location
+metadata:
+  name: survey-projects
+  description: Research Institute Survey Projects
+spec:
+  targets:
+    - ./surveys/*.yaml
+
+---
+# This is our custom kind definition for Survey projects
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: survey-template
+  title: Survey Project Template
+  description: Template for Research Institute Survey Projects
+spec:
+  type: service
+  lifecycle: production
+  owner: research-institute
+  system: survey-system
+  providesApis:
+    - survey-api
+  parameters:
+    - name: uniqueId
+      title: Unique ID
+      type: string
+      description: Unique identifier for the survey project
+      required: true
+    - name: displayName
+      title: Display Name
+      type: string
+      description: Human-readable name for the survey
+      required: true
+    - name: devices
+      title: Devices Used
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+            description: Device ID
+          type:
+            type: string
+            description: Device Type
+    - name: lpi
+      title: LPI
+      type: string
+      description: LPI identifier
+    - name: dataCollectionMode
+      title: Data Collection Mode
+      type: string
+      description: Method of data collection
+    - name: githubRepo
+      title: GitHub Repository
+      type: string
+      description: Link to GitHub repository
+      format: uri
+    - name: year
+      title: Year
+      type: string
+      description: Survey year
+    - name: database
+      title: Database
+      type: string
+      description: Database information
+    - name: questionBank
+      title: Question Bank
+      type: string
+      description: Question bank reference

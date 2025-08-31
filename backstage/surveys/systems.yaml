@@ -1,0 +1,51 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: survey-system
+  description: Research Institute Survey Management System
+  tags:
+    - surveys
+    - research
+spec:
+  owner: research-institute
+  domain: research
+
+---
+# Group surveys by domain
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: economic-surveys
+  description: Economic and Financial Surveys Subsystem
+  tags:
+    - economics
+spec:
+  owner: research-institute
+  domain: economics
+  parent: survey-system
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: health-surveys
+  description: Health and Wellness Surveys Subsystem
+  tags:
+    - health
+spec:
+  owner: research-institute
+  domain: health
+  parent: survey-system
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: infrastructure-surveys
+  description: Infrastructure and Facilities Surveys Subsystem
+  tags:
+    - infrastructure
+spec:
+  owner: research-institute
+  domain: infrastructure
+  parent: survey-system

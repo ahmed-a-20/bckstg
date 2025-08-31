@@ -1,0 +1,32 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: agricultural-survey-2024
+  title: Agricultural Production Survey 2024
+  description: Survey of agricultural production and farming practices
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: research-institute/agricultural-survey-2024
+  tags:
+    - agriculture
+    - production
+    - annual
+spec:
+  type: service
+  lifecycle: production
+  owner: research-institute
+  system: survey-system
+  parameters:
+    uniqueId: AGR-2024-001
+    displayName: Agricultural Production Survey 2024
+    devices:
+      - id: TAB-001
+        type: tablet
+      - id: LAP-002
+        type: laptop
+    lpi: LPI-AGRI-24
+    dataCollectionMode: mixed-mode
+    githubRepo: https://github.com/research-institute/agricultural-survey-2024
+    year: "2024"
+    database: agri-survey-db
+    questionBank: AGRI-QB-2024

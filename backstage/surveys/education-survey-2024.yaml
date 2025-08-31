@@ -1,0 +1,36 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: education-survey-2024
+  title: Education System Survey 2024
+  description: Annual survey of educational institutions and outcomes
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: research-institute/education-survey-2024
+  tags:
+    - education
+    - national
+    - annual
+  links:
+    - url: https://github.com/research-institute/education-survey-2024
+      title: GitHub Repository
+      icon: github
+spec:
+  type: service
+  lifecycle: production
+  owner: research-institute
+  system: survey-system
+  parameters:
+    uniqueId: EDU-2024-001
+    displayName: Education System Survey 2024
+    devices:
+      - id: TAB-002
+        type: tablet
+      - id: PC-001
+        type: desktop
+    lpi: LPI-EDU-24
+    dataCollectionMode: online
+    githubRepo: https://github.com/research-institute/education-survey-2024
+    year: "2024"
+    database: education-survey-db
+    questionBank: EDU-QB-2024

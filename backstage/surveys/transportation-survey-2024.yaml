@@ -1,0 +1,32 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: transportation-survey-2024
+  title: Transportation Usage Survey 2024
+  description: Survey of public and private transportation usage patterns
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: research-institute/transportation-survey-2024
+  tags:
+    - transportation
+    - infrastructure
+    - annual
+spec:
+  type: service
+  lifecycle: production
+  owner: research-institute
+  system: survey-system
+  parameters:
+    uniqueId: TRA-2024-001
+    displayName: Transportation Usage Survey 2024
+    devices:
+      - id: TAB-001
+        type: tablet
+      - id: PHN-003
+        type: smartphone
+    lpi: LPI-INFRA-24
+    dataCollectionMode: mixed-mode
+    githubRepo: https://github.com/research-institute/transportation-survey-2024
+    year: "2024"
+    database: transport-survey-db
+    questionBank: TRANS-QB-2024
